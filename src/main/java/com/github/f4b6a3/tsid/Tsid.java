@@ -589,7 +589,7 @@ public final class Tsid implements Serializable, Comparable<Tsid> {
 			final char placeholder = format.charAt(i + 1);
 			final int length = formatted.length() - head.length() - tail.length();
 
-			if (formatted.startsWith(head) && formatted.endsWith(tail)) {
+			if (length >= 0 && formatted.startsWith(head) && formatted.endsWith(tail)) {
 				
 				final String substring = formatted.substring(i, i + length);
 				
@@ -728,7 +728,7 @@ public final class Tsid implements Serializable, Comparable<Tsid> {
 			for (int i = 0; i < length; i++) {
 
 				plus = (int) ALPHABET.indexOf(string.charAt(i));
-				if (plus == -1) {
+				if (plus < 0 || plus >= base) {
 					exception(String.format("Invalid base-%d character: %s", base, string.charAt(i)));
 				}
 
