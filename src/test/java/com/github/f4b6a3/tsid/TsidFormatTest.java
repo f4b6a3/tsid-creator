@@ -112,6 +112,23 @@ public class TsidFormatTest {
 	}
 
 	@Test
+	public void testUnformatOverlappingHeadAndTail() {
+		// the formatted string is shorter than the head and the tail together
+		try {
+			Tsid.unformat("AAA", "AA%SAA");
+			fail();
+		} catch (IllegalArgumentException e) {
+			// success
+		}
+		try {
+			Tsid.unformat("A", "A%dA");
+			fail();
+		} catch (IllegalArgumentException e) {
+			// success
+		}
+	}
+
+	@Test
 	public void testIllegalArgumentException() {
 
 		{
