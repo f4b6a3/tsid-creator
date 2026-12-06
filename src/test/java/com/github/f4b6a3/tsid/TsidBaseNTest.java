@@ -99,6 +99,11 @@ public class TsidBaseNTest {
 			capture("gggggggggggg", 43);
 			capture("JaO7KT4W5fAf", 43); // 2^64
 
+			capture("0000000000000000000A", 10); // digit 'A' is out of range for base-10
+			capture("000000000000000G", 16); // digit 'G' is out of range for base-16
+			capture("000000000000000a", 16); // lower case is out of range for base-16
+			capture("0000000000000000000000000000000000000000000000000000000000000002", 2);
+
 			capture("", 62);
 			capture(null, 62);
 			capture("0000000000", 62);
